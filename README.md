@@ -1,64 +1,83 @@
 # Student Assistant App
 
-Flutter app for students, connected to the authenticated regulations backend.
+A Flutter-based smart university application designed to support students by providing AI-powered assistance and easy access to essential university resources.
+
+## App Screenshots
+
+### Home Screen
+![Student Assistant Home Screen](home_screen.png)
+
+### AI Assistant Chat
+![Student Assistant AI Chat](ai_assistant_chat.png)
 
 ## Main Features
 
-- AI chat for university regulation questions in Arabic and English
-- Real login and registration flow
-- Per-message translation through the backend
-- Encrypted local chat history and settings
-- Suggested starter questions
-- Full regulation reference view
-- Simple regulation search page
-- Student-facing pages for home, courses, events, and reviews
+- AI-powered chat for university regulation questions in Arabic and English.
+- User authentication with login and registration.
+- Per-message translation through the backend.
+- Encrypted local chat history and application settings.
+- Suggested starter questions.
+- Full university regulations reference.
+- Regulation search functionality.
+- Student-focused sections for courses, events, and graduate reviews.
 
 ## Project Structure
 
 ```text
 student_assistant/
-├─ lib/
-│  ├─ main.dart
-│  ├─ home_page.dart
-│  ├─ welcome_screen.dart
-│  ├─ login_page.dart
-│  ├─ create_account_screen.dart
-│  ├─ forgot_password_screen.dart
-│  ├─ courses_page.dart
-│  ├─ events_page.dart
-│  ├─ reviews_page.dart
-│  ├─ custom_dialog.dart
-│  ├─ custom_toast.dart
-│  ├─ app/
-│  ├─ features/
-│  └─ services/
-├─ assets/
-├─ backend/
-└─ pubspec.yaml
+├── lib/
+│   ├── main.dart
+│   ├── home_page.dart
+│   ├── welcome_screen.dart
+│   ├── login_page.dart
+│   ├── create_account_screen.dart
+│   ├── forgot_password_screen.dart
+│   ├── courses_page.dart
+│   ├── events_page.dart
+│   ├── reviews_page.dart
+│   ├── custom_dialog.dart
+│   ├── custom_toast.dart
+│   ├── app/
+│   ├── features/
+│   └── services/
+├── assets/
+├── backend/
+├── home_screen.png
+├── ai_assistant_chat.png
+└── pubspec.yaml
 ```
 
-## Run The Flutter App
+## Run the Flutter App
+
+Install the dependencies:
 
 ```bash
 flutter pub get
+```
+
+Run the application:
+
+```bash
 flutter run
 ```
 
-To connect the app to a specific backend host:
+To connect the application to a specific backend host:
 
 ```bash
 flutter run --dart-define=AI_CHAT_API_BASE_URL=http://YOUR_HOST:8000
 ```
 
-Default behavior:
+### Default Backend URLs
 
 - Web: `http://localhost:8000`
-- Android emulator: `http://10.0.2.2:8000`
+- Android Emulator: `http://10.0.2.2:8000`
 - Other platforms: `http://127.0.0.1:8000`
 
-The app probes backend availability using `GET /public/health` (no auth).
+The application checks backend availability using `GET /public/health` without authentication.
 
-For release builds, use HTTPS:
+### Release Build
+
+For production release builds, use HTTPS:
 
 ```bash
 flutter build apk --dart-define=AI_CHAT_API_BASE_URL=https://api.example.com
@@ -66,50 +85,45 @@ flutter build apk --dart-define=AI_CHAT_API_BASE_URL=https://api.example.com
 
 ## Main AI Runtime Flow
 
-- `lib/services/ai_chat_page.dart`
-  UI for chat, history, suggestions, references, feedback, and translation
-- `lib/features/ai_assistant/data/remote/assistant_api_client.dart`
-  Authenticated backend API client for chat, search, feedback, and translation
-- `lib/features/auth/data/remote/auth_api_client.dart`
-  Backend auth client for register, login, and refresh
-- `lib/app/app_settings_store.dart`
-  Encrypted app settings and persisted auth session state
+- `lib/services/ai_chat_page.dart` – Chat interface, history, suggestions, references, feedback, and translation.
+- `lib/features/ai_assistant/data/remote/assistant_api_client.dart` – Authenticated backend API client for chat, search, feedback, and translation.
+- `lib/features/auth/data/remote/auth_api_client.dart` – Backend authentication client for registration, login, and token refresh.
+- `lib/app/app_settings_store.dart` – Encrypted application settings and persisted authentication session state.
 
 ## Backend
 
-The backend lives in:
+The backend is located in:
 
 ```text
 backend/
 ```
 
-The official backend runtime is `Python 3.13.x`.
+The official backend runtime requires **Python 3.13.x**.
 
-For the intended full semantic retrieval path on Windows, create the backend environment with:
+To create and activate the backend environment on Windows:
 
-```bash
+```powershell
 cd backend
 py -3.13 -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-See `backend/README.md` for the backend API and startup flow.
+For backend API documentation and startup instructions, see `backend/README.md`.
 
-See `RELEASE_CHECKLIST.md` for backend and Flutter deployment requirements.
+For deployment requirements, see `RELEASE_CHECKLIST.md`.
 
-## Notification System Release Notes
+## Notification System
 
-The production notification system now includes:
+The production notification system includes:
 
-- paginated in-app notifications feed
-- stable read/unread state
-- encrypted local feed cache
-- notification preferences
-- typed deep-link routing
-- Firebase Messaging lifecycle hooks
+- Paginated in-app notifications feed.
+- Stable read and unread state.
+- Encrypted local notification feed cache.
+- Notification preferences.
+- Typed deep-link routing.
+- Firebase Cloud Messaging (FCM) lifecycle hooks.
 
-For implementation details, Firebase/FCM setup, the deep-link contract, and a
-full manual QA checklist, see:
+For implementation details, Firebase/FCM setup, deep-link contracts, and manual QA procedures, see:
 
 - `NOTIFICATIONS_RELEASE.md`
